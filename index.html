@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="RYT200 中文瑜伽体式知识库：搜索、筛选、查看教学细节并导出幕布 Markdown 大纲。">
+  <title>体式册｜RYT200 瑜伽知识库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><div class="shell nav"><div class="brand"><div class="seal">式</div><div><b>体式册</b><small>RYT 200 · ASANA INDEX</small></div></div><div class="top-actions"><button class="btn" id="mindmapAll">导出总览思维导图</button><button class="btn" id="copyAll">复制全部大纲</button><button class="btn primary" id="exportAll">导出全部 Markdown</button></div></div></header>
+  <section class="shell hero"><div><div class="eyebrow">中文瑜伽教师训练知识库</div><h1>从体式，<br>读懂身体的<i>路径</i></h1><p class="lead">将 RYT200 常见核心体式整理为可搜索、可筛选、可授课、可导出的结构化知识卡。每个体式均包含运动逻辑、作用、禁忌调整、练习细节、常见纠正、变体辅助与四阶段口令。</p><div class="stats"><div><strong id="poseCount">32</strong><span>核心体式</span></div><div><strong>8</strong><span>教学分类</span></div><div><strong>9</strong><span>结构字段</span></div></div></div><div class="breath"><span>今日练习提示</span><b>稳定 · 舒适 · 呼吸</b><span>在动作的边界前停留，而不是穿越疼痛。</span></div></section>
+  <section class="toolbox"><div class="shell tools"><label class="search"><input id="search" type="search" placeholder="搜索体式名称、类型、细节或口令…" aria-label="搜索体式"></label><div class="filters" id="filters" aria-label="分类筛选"></div></div></section>
+  <main class="shell"><div class="result-head"><h2 id="sectionTitle">全部体式</h2><span id="resultCount"></span></div><div class="grid" id="grid"></div></main>
+  <footer class="footer"><div class="shell"><span>体式信息仅用于瑜伽教学参考，不替代医生或物理治疗师的个体化建议。</span><span>RYT200 · 中文体式知识库</span></div></footer>
+  <dialog id="detail"><div class="modal"><aside class="modal-side"><div class="seal">式</div><h2 id="modalName"></h2><p id="modalEn"></p></aside><section class="modal-body"><div class="modal-top"><span class="eyebrow">体式教学卡</span><button class="close" id="close" aria-label="关闭">×</button></div><div id="modalFields"></div><div class="modal-actions"><button class="btn primary" id="outlineImageOne">导出幕布长图</button><button class="btn" id="mindmapOne">导出思维导图 PNG</button><button class="btn" id="copyOne">复制幕布大纲</button><button class="btn" id="exportOne">导出 Markdown</button></div></section></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
