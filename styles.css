@@ -65,3 +65,14 @@ dialog{border-radius:18px}
 @media(max-width:365px){#feature{width:30%}.intro p{max-width:65%}.intro{padding:12px}.modes .btn{padding:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .muscle{border-left:3px solid #297065;background:#eff7f4;padding:1px 15px;margin:14px 0;font-size:14px}.muscle p+p{color:#92462b}
+
+.poseArt{mix-blend-mode:multiply}
+.card .picture{padding:36px 6px 6px}
+.card .poseArt{height:220px}
+dialog:not(.marked) .poseArt g{display:none}
+button.picture{width:100%;border:none;cursor:zoom-in;padding:0}
+.legend button{color:var(--pine);border:none;background:white;padding:7px 10px;border-radius:18px;margin:3px}
+#zoom{padding:0 18px 14px;text-align:center;max-width:780px}
+#zoom svg{height:60dvh}
+#zoom p{text-align:left;line-height:1.8;font-size:15px}
+@media(max-width:680px){.card .poseArt{height:154px}.mobileArt svg{height:202px}#zoom svg{height:48dvh}}

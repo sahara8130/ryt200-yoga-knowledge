@@ -86,9 +86,10 @@ function stopVoice(){window.speechSynthesis?.cancel();if($('#speak'))$('#speak')
 dialog.addEventListener('close',stopVoice)
 openPose=function(p){
  stopVoice()
+ dialog.classList.remove("marked")
  openPoseBase(p)
  const body=$('#modalFields'), fields=Array.from(body.children)
- const art=`<div class="picture">${illustration(p,true)}</div><div class="legend">① 脚部　② 骨盆　③ 肩部</div>`
+ const art=`<button class="picture enlarge" aria-label="放大动作图">${illustration(p,true)}</button><div class="legend"><button class="pins">显示对位</button><button class="enlarge">放大查看 ↗</button></div>`
  $('.modal-side').innerHTML=art+'<h2 id="modalName">'+p.name+'</h2><p id="modalEn">'+p.en+'</p><p>图示仅供辨认动作，左右侧可镜像练习。</p>'
  $('.modal-top .eyebrow').textContent=p.name+' · '+p.type
  body.innerHTML=`<div class="mobileArt">${art}</div><div class="modes tabs"><button class="btn primary">学习</button><button class="btn">教学口令</button><button class="btn">纠错与变体</button></div><div id="panel"></div>`
@@ -129,3 +130,19 @@ openPose=function(p){
   grid.addEventListener('click',e=>{if(e.target.closest(".star")){toggleStar(+e.target.closest(".card").dataset.id);return}const exp=e.target.closest('.export-card');if(exp){e.stopPropagation();const p=poses.find(x=>x.id==exp.dataset.id);download([p],`${p.name}-幕布大纲.md`);return}const card=e.target.closest('.card');if(card)openPose(poses.find(x=>x.id==card.dataset.id))});grid.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card'))openPose(poses.find(x=>x.id==e.target.dataset.id))});
   $("#close").onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});$("#exportAll").onclick=()=>download(poses,'RYT200-全部体式-幕布大纲.md');$("#copyAll").onclick=()=>copy(poses);$("#mindmapAll").onclick=overviewPNG;$("#exportOne").onclick=()=>download([current],`${current.name}-幕布大纲.md`);$("#copyOne").onclick=()=>copy([current]);$("#mindmapOne").onclick=()=>mindmapPNG(current);$("#outlineImageOne").onclick=()=>outlineImagePNG(current);
   
+
+dialog.addEventListener('click',e=>{
+ if(e.target.closest('.pins')){
+ const on=dialog.classList.toggle('marked')
+ dialog.querySelectorAll('.pins').forEach(el=>el.textContent=on?'隐藏对位':'显示对位')
+ }
+ if(e.target.closest('.enlarge')){
+ const zoom=$('#zoom')
+ zoom.innerHTML=`<div class="modal-top"><b>${current.name}</b><button class="close" aria-label="关闭大图">×</button></div>${illustration(current,true)}<button class="btn pins">显示对位</button><p>${alignment[current.id-1].slice(0,3).map((x,j)=>['① ','② ','③ '][j]+x).join('　')}</p>`
+ zoom.classList.remove('marked')
+ zoom.querySelector('.pins').onclick=e=>e.target.textContent=zoom.classList.toggle('marked')?'隐藏对位':'显示对位'
+ zoom.querySelector('.close').onclick=()=>zoom.close()
+ zoom.onclick=e=>{if(e.target===zoom)zoom.close()}
+ zoom.showModal()
+ }
+})
