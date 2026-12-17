@@ -12,7 +12,7 @@
 body{background:var(--paper)}
 .shell{max-width:1240px}
 .intro{display:flex;align-items:center;justify-content:space-between;background:#d9ebe6;margin:20px auto;border-radius:22px;padding:22px 6%;overflow:hidden}
-.intro h1{font:600 clamp(30px,4vw,54px)/1.2 KaiTi,serif;letter-spacing:.06em;margin:12px 0}
+.intro h1{font:600 clamp(30px,4vw,54px)/1.2 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;letter-spacing:.035em;margin:12px 0}
 .intro small,.legend,.note{font-size:13px;color:var(--pine)}
 .intro p{margin:8px 0 22px}
 #feature{position:relative;background:radial-gradient(circle,#f6f8e8 0 46%,transparent 46.5%);border:none;width:42%;color:var(--pine)}
